@@ -13,12 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
 
     ->withMiddleware(function (Middleware $middleware): void {
-        if (app()->environment('production')) {
-            $middleware->trustProxies(
-                at: '*',
-                headers: Request::HEADER_X_FORWARDED_PROTO
-            );
-        }
+        $middleware->trustProxies(
+            at: '*',
+            headers: Request::HEADER_X_FORWARDED_PROTO
+        );
 
         $middleware->prepend(\App\Http\Middleware\SecurityHeaders::class);
         $middleware->web(replace: [
