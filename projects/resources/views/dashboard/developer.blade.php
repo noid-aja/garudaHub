@@ -29,7 +29,7 @@
         </p>
 
         <a class="btn"
-           href="{{ route('projects.show', $bid->project) }}">
+           href="{{ route('projects.show', $bid->project, false) }}">
             Lihat Proyek
         </a>
     </div>
@@ -41,7 +41,7 @@
 
 {{ $bids->links('pagination.simple') }}
 
-<a href="{{ route('dashboard.index') }}">
+<a href="{{ route('dashboard.index', [], false) }}">
     Kembali ke Dashboard
 </a>
 @endsection

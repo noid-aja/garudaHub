@@ -12,10 +12,10 @@
 <body>
     @if (!request()->routeIs('login', 'register'))
         <header>
-            <a href="{{ route('projects.index') }}">Garuda-Hub</a>
+            <a href="{{ route('projects.index', [], false) }}">Garuda-Hub</a>
 
             @auth
-                <a href="{{ route('dashboard.index') }}"
+                <a href="{{ route('dashboard.index', [], false) }}"
                    class="dashboard-link">Dashboard</a>
 
                 <span class="user-summary">
@@ -23,7 +23,7 @@
                     ({{ auth()->user()->role }})
                 </span>
 
-                <form method="POST" action="{{ route('logout') }}"
+                <form method="POST" action="{{ route('logout', [], false) }}"
                       class="logout-form">
                     @csrf
                     <button type="submit">Logout</button>

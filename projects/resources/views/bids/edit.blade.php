@@ -21,7 +21,7 @@
     @endif
 
     <form method="POST"
-          action="{{ route('bids.update', [$project, $bid]) }}">
+          action="{{ route('bids.update', [$project, $bid], false) }}">
         @csrf
         @method('PUT')
 
@@ -48,7 +48,7 @@
             Simpan Perubahan
         </button>
 
-        <a href="{{ route('projects.show', $project) }}">
+        <a href="{{ route('projects.show', $project, false) }}">
             Batal
         </a>
     </form>

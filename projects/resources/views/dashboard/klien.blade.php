@@ -7,7 +7,7 @@
     <h2>Selamat datang, {{ $user->nama }}</h2>
     <p>Total proyek: {{ $projects->total() }}</p>
 
-    <a class="btn" href="{{ route('projects.create') }}">
+    <a class="btn" href="{{ route('projects.create', [], false) }}">
         Tambah Proyek
     </a>
 </div>
@@ -23,7 +23,7 @@
         <p>Jumlah Penawaran: {{ $project->bids_count }}</p>
 
         <a class="btn"
-           href="{{ route('projects.show', $project) }}">
+           href="{{ route('projects.show', $project, false) }}">
             Lihat Proyek
         </a>
     </div>
@@ -35,7 +35,7 @@
 
 {{ $projects->links('pagination.simple') }}
 
-<a href="{{ route('dashboard.index') }}">
+<a href="{{ route('dashboard.index', [], false) }}">
     Kembali ke Dashboard
 </a>
 @endsection

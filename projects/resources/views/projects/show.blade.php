@@ -30,12 +30,12 @@
             && !$project->bids->contains('is_winner', true)
         )
             <a class="btn"
-               href="{{ route('projects.edit', $project) }}">
+               href="{{ route('projects.edit', $project, false) }}">
                 Edit Proyek
             </a>
 
             <form method="POST"
-                  action="{{ route('projects.destroy', $project) }}"
+                  action="{{ route('projects.destroy', $project, false) }}"
                   class="inline-form">
                 @csrf
                 @method('DELETE')
@@ -66,7 +66,7 @@
             <h2>Ajukan Penawaran</h2>
 
             <form method="POST"
-                  action="{{ route('bids.store', $project) }}">
+                  action="{{ route('bids.store', $project, false) }}">
                 @csrf
 
                 <p>
@@ -103,12 +103,12 @@
             <p class="preserve-lines">{{ $project->rating->review }}</p>
         @elseif (auth()->check() && auth()->user()->role === 'klien' && auth()->id() === $project->client_id)
             @if (!$project->completed_at)
-                <form method="POST" action="{{ route('projects.complete', $project) }}" data-confirm="Tandai proyek ini selesai?">
+                <form method="POST" action="{{ route('projects.complete', $project, false) }}" data-confirm="Tandai proyek ini selesai?">
                     @csrf
                     <button class="btn" type="submit">Tandai Proyek Selesai</button>
                 </form>
             @else
-                <form method="POST" action="{{ route('ratings.store', $project) }}">
+                <form method="POST" action="{{ route('ratings.store', $project, false) }}">
                     @csrf
                     <label for="rating">Rating (1–5 bintang)</label>
                     <select id="rating" name="rating" required>
@@ -155,12 +155,12 @@
                 && !$project->batas_lelang->isBefore(today())
             )
                 <a class="btn"
-                   href="{{ route('bids.edit', [$project, $bid]) }}">
+                   href="{{ route('bids.edit', [$project, $bid], false) }}">
                     Edit Penawaran
                 </a>
 
                 <form method="POST"
-                      action="{{ route('bids.destroy', [$project, $bid]) }}"
+                      action="{{ route('bids.destroy', [$project, $bid], false) }}"
                       class="inline-form">
                     @csrf
                     @method('DELETE')
@@ -178,7 +178,7 @@
                 && !$project->bids->contains('is_winner', true)
             )
                 <form method="POST"
-                      action="{{ route('bids.winner', [$project, $bid]) }}"
+                      action="{{ route('bids.winner', [$project, $bid], false) }}"
                       data-confirm="Pilih developer ini sebagai pemenang?">
                     @csrf
 
@@ -195,7 +195,7 @@
     </div>
 @endforelse
 
-<a href="{{ route('projects.index') }}">
+<a href="{{ route('projects.index', [], false) }}">
     Kembali ke Daftar Proyek
 </a>
 @endsection

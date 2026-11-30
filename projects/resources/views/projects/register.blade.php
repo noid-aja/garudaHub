@@ -12,7 +12,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('register.store') }}">
+    <form method="POST" action="{{ route('register.store', [], false) }}">
         @csrf
 
         <label>Nama Lengkap</label>
@@ -47,7 +47,7 @@
     </form>
 
     <p class="auth-footer">
-        Sudah punya akun? <a href="{{ route('login') }}">Login</a>
+        Sudah punya akun? <a href="{{ route('login', [], false) }}">Login</a>
     </p>
 </div>
 

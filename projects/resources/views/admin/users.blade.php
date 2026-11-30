@@ -5,7 +5,7 @@
 
 <div class="card">
     <p>Perubahan role dan penghapusan pengguna hanya bisa dilakukan admin.</p>
-    <a href="{{ route('dashboard.admin') }}">Kembali ke Dashboard Admin</a>
+    <a href="{{ route('dashboard.admin', [], false) }}">Kembali ke Dashboard Admin</a>
 </div>
 
 @forelse ($users as $user)
@@ -17,7 +17,7 @@
         @if (auth()->id() === $user->id)
             <p>Ini akun admin yang sedang digunakan.</p>
         @else
-            <form method="POST" action="{{ route('admin.users.role', $user) }}">
+            <form method="POST" action="{{ route('admin.users.role', $user, false) }}">
                 @csrf
                 @method('PATCH')
 
@@ -33,7 +33,7 @@
                 <button class="btn" type="submit">Simpan Role</button>
             </form>
 
-            <form method="POST" action="{{ route('admin.users.destroy', $user) }}"
+            <form method="POST" action="{{ route('admin.users.destroy', $user, false) }}"
                   data-confirm="Hapus pengguna beserta proyek dan penawarannya?">
                 @csrf
                 @method('DELETE')

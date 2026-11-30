@@ -17,15 +17,15 @@
     <p>Proyek Ditutup: {{ $statistik['ditutup'] }}</p>
 </div>
 
-<a class="btn" href="{{ route('projects.index') }}">
+<a class="btn" href="{{ route('projects.index', [], false) }}">
     Lihat Daftar Proyek
 </a>
 
-<p><a class="btn" href="{{ route('admin.users') }}">Kelola Pengguna</a></p>
+<p><a class="btn" href="{{ route('admin.users', [], false) }}">Kelola Pengguna</a></p>
 
-<p><a class="btn" href="{{ route('admin.projects') }}">Kelola Proyek</a></p>
+<p><a class="btn" href="{{ route('admin.projects', [], false) }}">Kelola Proyek</a></p>
 
-<a href="{{ route('dashboard.index') }}">
+<a href="{{ route('dashboard.index', [], false) }}">
     Kembali ke Dashboard
 </a>
 @endsection

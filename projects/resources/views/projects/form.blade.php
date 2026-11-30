@@ -46,7 +46,7 @@
         <p><b>Status:</b> {{ ucfirst($project?->status ?? 'terbuka') }}</p>
 
         <button class="btn" type="submit">Simpan Proyek</button>
-        <a href="{{ route('projects.index') }}">Batal</a>
+        <a href="{{ route('projects.index', [], false) }}">Batal</a>
     </form>
 </div>
 

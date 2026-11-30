@@ -5,13 +5,13 @@
 
     @auth
         @if (auth()->user()->role === 'klien')
-            <a class="btn" href="{{ route('projects.create') }}">
+            <a class="btn" href="{{ route('projects.create', [], false) }}">
                 + Tambah Proyek
             </a>
         @endif
     @endauth
 
-    <form method="GET" action="{{ route('projects.index') }}"
+    <form method="GET" action="{{ route('projects.index', [], false) }}"
           class="search-form">
         <input type="text" name="cari"
                placeholder="Cari judul atau kategori..."
@@ -22,7 +22,7 @@
     @forelse ($projects as $project)
         <div class="card">
             <h2>
-                <a href="{{ route('projects.show', $project) }}">
+                <a href="{{ route('projects.show', $project, false) }}">
                     {{ $project->judul }}
                 </a>
             </h2>
@@ -38,7 +38,7 @@
             <p>Jumlah penawaran: {{ $project->bids_count }}</p>
 
             <a class="btn"
-               href="{{ route('projects.show', $project) }}">
+               href="{{ route('projects.show', $project, false) }}">
                 Lihat Detail
             </a>
         </div>
