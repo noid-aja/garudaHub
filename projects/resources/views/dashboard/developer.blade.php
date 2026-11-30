@@ -6,6 +6,7 @@
 <div class="card">
     <h2>Selamat datang, {{ $user->nama }}</h2>
 
+    <p>Rating: {{ $user->ratings_count ? number_format($user->ratings_avg_rating, 1) . '/5 (' . $user->ratings_count . ' ulasan)' : 'Belum ada rating' }}</p>
     <p>Total Penawaran: {{ $bids->total() }}</p>
 </div>
 

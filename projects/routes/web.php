@@ -7,6 +7,7 @@ use App\Http\Controllers\BidController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\WinnerController;
+use App\Http\Controllers\RatingController;
 
 Route::get('/', function () {
     return auth()->check()
@@ -51,6 +52,9 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/projects/{project}/bids/{bid}/winner', [WinnerController::class, 'store'])
         ->name('bids.winner');
+
+    Route::post('/projects/{project}/complete', [RatingController::class, 'complete'])->name('projects.complete');
+    Route::post('/projects/{project}/ratings', [RatingController::class, 'store'])->name('ratings.store');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard.index');

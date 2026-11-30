@@ -65,7 +65,7 @@ class ProjectController extends Controller
      */
     public function show(Project $project)
     {
-        $project->load(['client', 'bids.developer']);
+        $project->load(['client', 'rating', 'bids.developer' => fn ($query) => $query->withAvg('ratings', 'rating')->withCount('ratings')]);
 
         return view('projects.show', compact('project'));
     }

@@ -21,7 +21,7 @@
         {{ $project->batas_lelang->format('d-m-Y') }}
     </p>
 
-    <p><b>Status:</b> {{ ucfirst($project->status) }}</p>
+    <p><b>Status:</b> {{ $project->completed_at ? 'Selesai' : ucfirst($project->status) }}</p>
 
     @auth
         @if (
@@ -95,11 +95,45 @@
     @endif
 @endauth
 
+@if ($project->status === 'ditutup' && $project->bids->contains('is_winner', true))
+    <div class="card">
+        <h2>Rating Developer</h2>
+        @if ($project->rating)
+            <p><b>{{ str_repeat('★', $project->rating->rating) }}{{ str_repeat('☆', 5 - $project->rating->rating) }} ({{ $project->rating->rating }}/5)</b></p>
+            <p class="preserve-lines">{{ $project->rating->review }}</p>
+        @elseif (auth()->check() && auth()->user()->role === 'klien' && auth()->id() === $project->client_id)
+            @if (!$project->completed_at)
+                <form method="POST" action="{{ route('projects.complete', $project) }}" data-confirm="Tandai proyek ini selesai?">
+                    @csrf
+                    <button class="btn" type="submit">Tandai Proyek Selesai</button>
+                </form>
+            @else
+                <form method="POST" action="{{ route('ratings.store', $project) }}">
+                    @csrf
+                    <label for="rating">Rating (1–5 bintang)</label>
+                    <select id="rating" name="rating" required>
+                        <option value="">Pilih rating</option>
+                        @for ($i = 5; $i >= 1; $i--)
+                            <option value="{{ $i }}" @selected(old('rating') == $i)>{{ str_repeat('★', $i) }} ({{ $i }}/5)</option>
+                        @endfor
+                    </select>
+                    <label for="review">Ulasan (opsional)</label>
+                    <textarea id="review" name="review" maxlength="1000">{{ old('review') }}</textarea>
+                    <button class="btn" type="submit">Kirim Rating</button>
+                </form>
+            @endif
+        @else
+            <p>Belum ada rating untuk proyek ini.</p>
+        @endif
+    </div>
+@endif
+
 <h2>Daftar Penawaran</h2>
 
 @forelse ($project->bids as $bid)
     <div class="card">
         <h3>{{ $bid->developer->nama }}</h3>
+        <p>Rating developer: {{ $bid->developer->ratings_count ? number_format($bid->developer->ratings_avg_rating, 1) . '/5 (' . $bid->developer->ratings_count . ' ulasan)' : 'Belum ada rating' }}</p>
 
         <p>
             <b>Harga:</b>

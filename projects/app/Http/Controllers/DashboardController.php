@@ -34,6 +34,7 @@ class DashboardController extends Controller
         abort_unless($request->user()->role === 'developer', 403);
 
         $user = $request->user();
+        $user->loadAvg('ratings', 'rating')->loadCount('ratings');
         $bids = $user->bids()->with('project')->latest()->paginate(10);
 
         return view('dashboard.developer', compact('user', 'bids'));

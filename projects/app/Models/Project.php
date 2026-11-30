@@ -23,6 +23,7 @@ class Project extends Model
     {
         return [
             'batas_lelang' => 'date',
+            'completed_at' => 'datetime',
             'budget_min' => 'integer',
             'budget_max' => 'integer',
         ];
@@ -31,6 +32,11 @@ class Project extends Model
     public function client(): BelongsTo
     {
         return $this->belongsTo(User::class, 'client_id');
+    }
+
+    public function rating(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(Rating::class);
     }
 
     public function bids(): HasMany
