@@ -13,6 +13,13 @@ return Application::configure(basePath: dirname(__DIR__))
     )
 
     ->withMiddleware(function (Middleware $middleware): void {
+        if (app()->environment('production')) {
+            $middleware->trustProxies(
+                at: '*',
+                headers: Request::HEADER_X_FORWARDED_PROTO
+            );
+        }
+
         $middleware->prepend(\App\Http\Middleware\SecurityHeaders::class);
         $middleware->web(replace: [
             \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class
@@ -27,3 +34,5 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
     })->create();
+
+
